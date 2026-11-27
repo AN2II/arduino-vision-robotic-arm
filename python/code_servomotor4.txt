@@ -1,0 +1,58 @@
+#include <Servo.h>
+
+Servo base;     // Servo 1: base rotation
+Servo shoulder; // Servo 2: shoulder
+Servo elbow;    // Servo 3: elbow
+Servo gripper;  // Servo 4: gripper
+
+void setup() {
+  base.attach(10);
+  shoulder.attach(11);
+  elbow.attach(6);
+  gripper.attach(5);
+
+  delay(1000); // wait for servos to power up
+
+  moveToPickPosition();
+}
+
+void loop() {
+  // Do nothing in loop
+}
+
+void moveToPickPosition() {
+  // 1. Initial position
+  base.write(90);
+  shoulder.write(90);
+  elbow.write(90);
+  gripper.write(10); // closed
+  delay(1000);
+
+  // 2. Raise arm
+  shoulder.write(60);
+  elbow.write(100);
+  delay(1000);
+
+  // 3. Extend arm forward
+  shoulder.write(40);
+  elbow.write(140);
+  delay(1000);
+
+  // 4. Open gripper
+  gripper.write(90); // open
+  delay(1000);
+
+  // 5. Lower arm
+  shoulder.write(60);
+  elbow.write(120);
+  delay(1000);
+
+  // 6. Close gripper (grab object)
+  gripper.write(10); // closed
+  delay(1000);
+
+  // 7. Lift arm again
+  shoulder.write(40);
+  elbow.write(100);
+  delay(1000);
+}
